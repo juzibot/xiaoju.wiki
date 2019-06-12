@@ -4,7 +4,7 @@
 ### 发消息url为 https://api.botorange.com/xiaoju/message/send
 
 请求数据为json格式，如下
-```json
+```
 {
     “chatId”: “bcdw2j234ko1”,
     “token”: “abcd”,
@@ -16,7 +16,7 @@
 ```
 
 返回格式如下
-```json
+```
 {
     “code”: 0,
     “message”: “”
