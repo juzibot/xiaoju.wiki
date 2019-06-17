@@ -1,7 +1,7 @@
 
 # 发送消息
 
-### 发消息url为 https://api.botorange.com/xiaoju/message/send
+### 发消息url为 https://ex-api.botorange.com/message/send
 
 请求数据为json格式，如下
 ```
