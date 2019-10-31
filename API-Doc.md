@@ -4,7 +4,7 @@
 
 ### 发消息url为 https://ex-api.botorange.com/message/send
 
-请求数据为json格式，如下
+发送POST请求，请求数据为json格式，如下
 ```
 {
     “chatId”: “bcdw2j234ko1”,
