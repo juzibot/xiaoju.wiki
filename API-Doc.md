@@ -237,3 +237,31 @@ GET https://ex-api.botorange.com/room/list?wxid=chatroom@xxx
   }
 }
 ```
+
+
+
+
+# 获取原图
+
+### 获取原图url为 https://ex-api.botorange.com/message/getArtworkImage
+
+发送POST请求，请求数据为json格式，如下
+```
+{
+    “chatId”: “bcdw2j234ko1”,
+    “token”: “abcd”,
+    “messageId”: “8466788600329921944”,
+}
+```
+
+返回格式如下
+```
+{
+    “code”: 0,
+    “data“: {
+      “url“: “http://img.botorange.com/2340afaksf.png“,
+      “height“: 1148,
+      “width“: 1194,
+    }
+}
+```
