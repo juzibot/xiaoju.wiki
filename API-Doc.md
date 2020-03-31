@@ -70,13 +70,15 @@ FilePayload {
     data: {
         messageId: string,
         chatId: string,
+        avatar: string,
         roomTopic?: string,
         roomId?: string,
         contactName: string,
         contactId: string,
         payload: MessagePayload,
         type: MsgType,
-        timestamp: number
+        timestamp: number,
+        token: string,
     }
 }
 ```
