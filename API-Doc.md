@@ -5,13 +5,57 @@
 ### 发消息url为 https://ex-api.botorange.com/message/send
 
 发送POST请求，请求数据为json格式，如下
+1. text类型消息
 ```
 {
-    “chatId”: “bcdw2j234ko1”,
-    “token”: “abcd”,
-    “messageType”: 1, // MessageType, check below
-    “payload”: {
-        “text”: “Hello World”
+    "chatId": "5e38ef8054eed1179f904f8e",
+    "token": "5df7649ae44570065a78f337",
+    "messageType": 0, // MessageType, check below
+    "payload": {
+        "text": "Hello World",
+        "mention": [], // mention list, nullable
+    }
+}
+```
+
+2. image类型消息
+```
+{
+    "chatId": "5e38ef8054eed1179f904f8e",
+    "token": "5df7649ae44570065a78f337",
+    "messageType": 1, // MessageType, check below
+    "payload": {
+        "url": "https://s3.cn-north-1.amazonaws.com.cn/xiaoju-material/public/rc-upload-1585297566308-2_1585297937120_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E7%BE%A4%E5%8F%91%E5%9B%BE(1).png",
+        "size": 1024, // image size, nullable
+    }
+}
+```
+
+3. link类型消息
+```
+{
+    "chatId": "5e38ef8054eed1179f904f8e",
+    "token": "5df7649ae44570065a78f337",
+    "messageType": 2, // MessageType, check below
+    "payload": {
+        "sourceUrl": "http://mp.weixin.qq.com/s?__biz=MzA3MTA0ODYyOA==&mid=2651161429&idx=1&sn=30ee392b35dc2ac91b9408e3b25dc196&chksm=84c2af8eb3b526986e242cff11e11697dd54350a1b6bfff6082c7973fb51f170876b201bc690&mpshare=1&scene=1&srcid=&sharer_sharetime=1586011571343&sharer_shareid=fc884800739cdc7215d6a289dd736e76#rd",
+        "title": "中国顶尖的技术社区们在一个群里，会聊什么",
+        "summary": "微软加入群聊并发布一条重磅消息",
+        "imageUrl": "https://mp.weixin.qq.com/mp/qrcode?scene=10000004&size=102&__biz=MzA3MTA0ODYyOA==&mid=2651161429&idx=1&sn=30ee392b35dc2ac91b9408e3b25dc196&send_time=",
+    }
+}
+```
+
+4. file类型消息
+```
+{
+    "chatId": "5e38ef8054eed1179f904f8e",
+    "token": "5df7649ae44570065a78f337",
+    "messageType": 3, // MessageType, check below
+    "payload": {
+        "name": "句子互动引流获客",
+        "url": "https://s3.cn-northwest-1.amazonaws.com.cn/xiaoju-message-payload-bucket/message/5cd4dbbf454e8b4cc7b4c496/1576906142438/%E5%8F%A5%E5%AD%90%E7%A7%92%E5%9B%9E%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.pdf",
+        "size": 1024, // file size, nullable
     }
 }
 ```
@@ -19,45 +63,53 @@
 返回格式如下
 ```
 {
-    “code”: 0,
-    “message”: “”
+    "code": 0,
+    "message": ""
 }
 ```
 
 `chatId`为系统中生成的id，需提前获取或一直保存
 请求中的`messageType`和`payload`遵循如下格式，`messageType`需要和`payload`格式对应，否则会报错
-```ts
-enum MessageType {
-    TEXT = 0,
-    IMAGE = 1,
-    URL_LINK = 2,
-    FILE = 3,
+```js
+var messageType = {
+    TEXT: 0,
+    IMAGE: 1,
+    URL_LINK: 2,
+    FILE; 3,
+}
+```
+1. 文本消息类型payload
+```json
+{
+    "text": "你好啊，我是句子互动的商务", // message content
+    "mention": ["wxid_rr9ej1o8xv9h21"], // mention list, when send message to room, can set mention list, nullable
+}
+```
+2. 图片类型payload
+```json
+{
+    "url": "https://s3.cn-north-1.amazonaws.com.cn/xiaoju-material/public/rc-upload-1585297566308-2_1585297937120_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E7%BE%A4%E5%8F%91%E5%9B%BE(1).png", // image url
+    "size": 1024, // image size, nullable
 }
 
-TextPayload {
-    text: string,
-    mention?: string[],
-}
-
-ImagePayload {
-    url: string,
-}
-
-UrlPayload {
-    sourceUrl: string,
-    title: string,
-    summary: string,
-    imageUrl: string,
-}
-
-FilePayload {
-    url: string,
-    name: string,
+3. 图文链接类型payload
+```json
+{
+    "sourceUrl": "http://mp.weixin.qq.com/s?__biz=MzA3MTA0ODYyOA==&mid=2651161429&idx=1&sn=30ee392b35dc2ac91b9408e3b25dc196&chksm=84c2af8eb3b526986e242cff11e11697dd54350a1b6bfff6082c7973fb51f170876b201bc690&mpshare=1&scene=1&srcid=&sharer_sharetime=1586011571343&sharer_shareid=fc884800739cdc7215d6a289dd736e76#rd", // link address
+    "title": "中国顶尖的技术社区们在一个群里，会聊什么", // title
+    "summary": "微软加入群聊并发布一条重磅消息", // description
+    "imageUrl": "https://mp.weixin.qq.com/mp/qrcode?scene=10000004&size=102&__biz=MzA3MTA0ODYyOA==&mid=2651161429&idx=1&sn=30ee392b35dc2ac91b9408e3b25dc196&send_time=", // thumbnail url
 }
 ```
 
-
-
+4. 文件类型
+```json
+{
+  "name": "句子互动介绍", // display name
+  "url": "https://s3.cn-northwest-1.amazonaws.com.cn/xiaoju-message-payload-bucket/message/5cd4dbbf454e8b4cc7b4c496/1576906142438/%E5%8F%A5%E5%AD%90%E7%A7%92%E5%9B%9E%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.pdf", // file url address
+  "size": 1024, // file size, nullable
+}
+```
 
 
 # 接收消息
@@ -65,73 +117,56 @@ FilePayload {
 ### 当收到消息时，系统会调用设置好的回调地址
 * 具体的地址为`{回调地址}/message`，例如配置的是`abc.com`，则消息回调会调用`abc.com/message`
 * 地址需要接收一个POST类型的请求，数据为json类型，格式如下
-```ts
+```json
 {
-    data: {
-        messageId: string,
-        chatId: string,
-        avatar: string,
-        roomTopic?: string,
-        roomId?: string,
-        contactName: string,
-        contactId: string,
-        payload: MessagePayload,
-        type: MsgType,
-        timestamp: number,
-        token: string,
+    "data": {
+        "messageId": "2422188041612737714", // wechat messageId
+        "chatId": "5e469a2b8d429806b0fef189", // juzi system chatId
+        "avatar": "http://wx.qlogo.cn/mmhead/ver_1/JiceV4HzlY2MAg0ZEfcytbic6GcibRj2FLK6oDFsR4FafVFnPBQ6Kc1Wqur2KmN8ult3Zf4cxqp2L64daRN5V7oWfIk5k4BTDMTqZQVo0Fpsj8/132", // contact or room avatar
+        "roomTopic": "我的亲友团", // room topic nullable
+        "roomId": "7215325536@chatroom", // room wxid nullable
+        "contactName": "小北", // message conact name
+        "contactId": "wxid_rr9ej1o8xv9h21",
+        "payload": MessagePayload,
+        "type": MsgType,
+        "timestamp": 1585995128441, // message timestamp
+        "token": "5dbe8221fc191f13bc072908", // token
     }
 }
 ```
 
 相应的`MsgType`和`payload`的格式如下
-```ts
-enum MsgType {
-    Unknown = 0,
-    Attachment = 1,
-    Audio = 2,
-    Contact = 3,
-    ChatHistory = 4,
-    Emoticon = 5,
-    Image = 6,
-    Text = 7,
-    Location = 8,
-    MiniProgram = 9,
-    Money = 10,
-    Recalled = 11,
-    Url = 12,
-    Video = 13,
+```js
+var msgType = {
+    Unknown: 0,
+    Attachment: 1,
+    Audio: 2,
+    Contact: 3,
+    ChatHistory: 4,
+    Emoticon: 5,
+    Image: 6,
+    Text: 7,
+    Location: 8,
+    MiniProgram: 9,
+    Money: 10,
+    Recalled: 11,
+    Url: 12,
+    Video: 13,
 }
-
-TextPayload {
-    text: string,
-}
-
-VoicePayload {
-    voiceUrl: string,
-}
-
-ImagePayload {
-    imageUrl: string,
-}
-
-VideoPayload {
-    videoUrl: string,
-}
-
-UrlPayload {
-    title: string,
-    description: string,
-    thumbnailUrl: string,
-    url: string,
-}
-
-FilePayload {
-    name: string,
-    fileUrl: string,
-}
-
-RawPayload {
-    content: string,
+```
+```json
+{
+  "text": "你好，我是句子互动的商务", // nullable, text type message
+  "voiceUrl": "https://s3.cn-northwest-1.amazonaws.com.cn/xiaoju-message-payload-bucket-test/message/5dbe8221fc191f13bc072908/1585906568737/4702253282120598446_wxid_alfwlcar4q8b22_1585906575773_.mp3", // null able, audio type message
+  "imageUrl": "https://s3.cn-north-1.amazonaws.com.cn/xiaoju-material/public/rc-upload-1585297566308-2_1585297937120_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E7%BE%A4%E5%8F%91%E5%9B%BE(1).png", // nullable, image type message
+  "videoUrl": "https://s3.cn-northwest-1.amazonaws.com.cn/xiaoju-message-payload-bucket-test/message/5dbe8221fc191f13bc072908/1585915574246/6789282835106842_wxid_rr9ej1o8xv9h21_1585915581092_.mp4", // nullable video type message
+  "title": "中国顶尖的技术社区们在一个群里，会聊什么", // nullable, url type message
+  "description": "微软加入群聊并发布一条重磅消息", // nullable, url type message
+  "url": "http://mp.weixin.qq.com/s?__biz=MzA3MTA0ODYyOA==&mid=2651161429&idx=1&sn=30ee392b35dc2ac91b9408e3b25dc196&chksm=84c2af8eb3b526986e242cff11e11697dd54350a1b6bfff6082c7973fb51f170876b201bc690&mpshare=1&scene=1&srcid=&sharer_sharetime=1586011571343&sharer_shareid=fc884800739cdc7215d6a289dd736e76#rd", // nullable, url type message
+  "thumbnailUrl": "https://mp.weixin.qq.com/mp/qrcode?scene=10000004&size=102&__biz=MzA3MTA0ODYyOA==&mid=2651161429&idx=1&sn=30ee392b35dc2ac91b9408e3b25dc196&send_time=", // nullable, url type message
+  "name": "句子互动产品介绍", // nullable, file type message
+  "fileUrl": "https://s3.cn-northwest-1.amazonaws.com.cn/xiaoju-message-payload-bucket-test/message/5dbe8221fc191f13bc072908/158562.pdf", // nullable, file type message
+  "content": "", // nullable, other type message
 }
 ```
 
@@ -160,28 +195,30 @@ GET https://ex-api.botorange.com/contact/list?wxid=wxid_xxxxx
 上面这条请求会查询 wxid 为 wxid_xxxxx 的用户
 
 返回数据为json格式，具体格式如下：
-```ts
+```json
 {
-  code: number,
-  data: {
-    chatId: string, // chatId 可以用来主动发送消息
-    botInfo: { // 当前联系所属的托管微信的相关信息
-      wxid: string,
-      weixin: string,
-      nickName: string,
-    },
-    wxid: string, // wxid
-    weixin: string, // 微信号
-    nickName: string,
-    alias: string,
-    avatarUrl: string, // 头像的链接地址
-    city: string,
-    province: string,
-    gender: number, // 性别，0未知，1男，2女
-  }[],
-  page: {
-    current: number, // 当前页数
-    total: number, // 数据总数
+  "code": 0,
+  "data": [
+    {
+      "chatId": "5dbe8287184b7cb41f5265ce",
+      "botInfo": {
+        "wxid": "wxid_rr9ej1o8xv9h21",
+        "weixin": "iguxiaobei",
+        "nickName": "小北"
+      },
+      "wxid": "wxid_rr9ej1o8xv9h20",
+      "weixin": "kx930418",
+      "nickName": "联系人昵称",
+      "alias": "联系人备注",
+      "avatarUrl": "http://wx.qlogo.cn/mmhead/ver_1/rIMjtIkM3fRnugJcOj9AA9BiaPpIWRia9SaxNPXMLMSj0zcBKIvboibaReOakDbicUzk3B24o87AXwSX4yibtFXicLiaA/132",
+      "city": "Haidian",
+      "province": "Beijing",
+      "gender": 2
+    }
+  ],
+  "page": {
+    "current": 1,
+    "total": 428
   }
 }
 ```
@@ -211,37 +248,38 @@ GET https://ex-api.botorange.com/room/list?wxid=chatroom@xxx
 上面这条请求会查询 wxid 为 chatroom@xxx 的群
 
 返回数据为json格式，具体格式如下：
-```ts
+```json
 {
-  code: number,
-  data: {
-    chatId: string, // chatId 可以用来主动发送消息
-    botInfo: { // 当前群所属的托管微信的相关信息
-      wxid: string,
-      weixin: string,
-      nickName: string,
-    },
-    wxid: string, // wxid
-    topic: string, // 群名
-    avatarUrl: string, // 头像的链接地址
-    ownerId: string, // 群主的wxid
-    members: {
-      wxid: string,
-      nickName: string,
-      avatarUrl: string,
-      roomAlias: string,
-      isFriend: boolean,
-    }[],
-  }[],
-  page: {
-    current: number, // 当前页数
-    total: number, // 数据总数
+  "code": 0,
+  "data": [
+    {
+      "chatId": "5dbe8287184b7cb41f52674e",
+      "botInfo": {
+        "wxid": "wxid_rr9ej1o8xv9h21",
+        "weixin": "iguxiaobei",
+        "nickName": "小北"
+      },
+      "wxid": "11293954269@chatroom",
+      "topic": "大街小巷程序员",
+      "avatarUrl": "http://wx.qlogo.cn/mmcrhead/WibBib8GYLV5M0UyNUyX4SA5zf5cCzOjsCG3Z1HWA1hneVfQfTIPygia6ibN31LSWqG1jFe0zXZSujPp4CwhBibXpxeQPnDp3LEYN/0",
+      "ownerId": "wxid_rr9ej1o8xv9h21",
+      "members": [
+        {
+          "wxid": "kx23498",
+          "nickName": "群成员昵称",
+          "avatarUrl": "http://wx.qlogo.cn/mmhead/ver_1/3mtHGNE50ZpxZX3SMwqibluNAz5GgiaAVLyzyc3Ex0TThpfrVUibnKiagiciaP5jeO2f6wYAuiaW5cXjKhsgbAHzCzNs4V4uibzLkxr0z3XaluTRGUc/132",
+          "roomAlias": null,
+          "isFriend": true
+        }
+      ]
+    }
+  ],
+  "page": {
+    "current": 1,
+    "total": 107
   }
 }
 ```
-
-
-
 
 # 获取原图
 
@@ -250,20 +288,20 @@ GET https://ex-api.botorange.com/room/list?wxid=chatroom@xxx
 发送POST请求，请求数据为json格式，如下
 ```
 {
-    “chatId”: “bcdw2j234ko1”,
-    “token”: “abcd”,
-    “messageId”: “8466788600329921944”,
+    "chatId": "bcdw2j234ko1",
+    "token": "abcd",
+    "messageId": "8466788600329921944",
 }
 ```
 
 返回格式如下
 ```
 {
-    “code”: 0,
-    “data“: {
-      “url“: “http://img.botorange.com/2340afaksf.png“,
-      “height“: 1148,
-      “width“: 1194,
+    "code": 0,
+    "data": {
+      "url": "http://img.botorange.com/2340afaksf.png",
+      "height": 1148,
+      "width": 1194,
     }
 }
 ```
