@@ -152,6 +152,26 @@ var msgType = {
     Recalled: 11,
     Url: 12,
     Video: 13,
+    RoomInvitation = 9999,
+    System = 10000,
+    WechatSystem = 10001,
+}
+
+var RoomInvitationStatus = {
+  CREATED: 0,
+  SUCCESS: 1,
+  ERROR: 2,
+}
+
+var SystemMsgType = {
+  RECALL_MESSAGE_FAILED: 5,
+  ROOM_JOIN_MEMBER: 6,
+}
+
+var WechatSystemPayloadType = {
+  RoomJoin: 0,
+  RoomLeave: 1,
+  RoomTopic: 2,
 }
 ```
 ```json
@@ -167,6 +187,46 @@ var msgType = {
   "name": "句子互动产品介绍", // nullable, file type message
   "fileUrl": "https://s3.cn-northwest-1.amazonaws.com.cn/xiaoju-message-payload-bucket-test/message/5dbe8221fc191f13bc072908/158562.pdf", // nullable, file type message
   "content": "", // nullable, other type message
+  "roomTopic": "小迁|西二旗租房群", // nullable, RoomInvitation type message
+  "avatarUrl": "https://u.weixin.qq.com/cgi-bin/getchatroomheadimg?username=Ac92cdd2d004de2dadb72e5a24d0317b741a6e87a28be9585df649e436d5f97e5", // nullable, RoomInvitation type message
+  "invitaterName": "小北", // nullable, RoomInvitation type message
+  "inviteModelId": "", // nullable, RoomInvitation type message
+  "inviteStatus": 0, // nullable, RoomInvitationStatus enum RoomInvitation type message
+  "type": 5, // nullable, SystemMsgType enum, System type message
+  "wechatSystemPayloadType": 0, // nullable, WechatSystemPayloadType enum, WechatSystem type message
+  "subPayload": {
+    "messageId": "1109805238", // nullable, when type is RECALL_MESSAGE_FAILED
+    "memberNames": ["小北"], // nullable, when type is ROOM_JOIN_MEMBER
+    "inviterName": "袋袋", // nullable, when type is ROOM_JOIN_MEMBER
+    "inviter": {
+      "wxid": "wxid_rr9ej1o8xv9h21",
+      "isSelf": true,
+      "displayName": "小北",
+    }, // nullable, when wechatSystemPayloadType is RoomJoin
+    "inviteeList": [{
+      "wxid": "wxid_rr9ej1o8xv9h21",
+      "isSelf": true,
+      "displayName": "被邀请人",
+    }], // nullable, when wechatSystemPayloadType is RoomJoin
+    "timestamp": 1587626237255, // nullable, when wechatSystemPayloadType is RoomJoin
+    "remover": {
+      "wxid": "wxid_rr9ej1o8xv9h21",
+      "isSelf": true,
+      "displayName": "小北",
+    }, // nullable, when wechatSystemPayloadType is RoomLeave,
+    "leaverList": [{
+      "wxid": "wxid_rr9ej1o8xv9h21",
+      "isSelf": true,
+      "displayName": "被移除人",
+    }], // nullable, when wechatSystemPayloadType is RoomLeave,
+    "oldTopic": "旧群名称", // nullable, when wechatSystemPayloadType is RoomTopic,
+    "newTopic": "新的群名称", // nullable, when wechatSystemPayloadType is RoomTopic,
+    "changer": {
+      "wxid": "wxid_rr9ej1o8xv9h21",
+      "isSelf": true,
+      "displayName": "小北",
+    }, // nullable, when wechatSystemPayloadType is RoomTopic,
+  }, // nullable, System or WechatSystem type message
 }
 ```
 
