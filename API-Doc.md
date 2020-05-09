@@ -1,4 +1,6 @@
 # API 接入文档
+# 关于token
+在句子秒回上扫码登录，并新建或者加入一个企业，在添加微信号并扫码登录以后，在设置 ==> API接入页面即可找到自己的token
 
 # 发送消息
 
@@ -13,7 +15,7 @@
     "messageType": 0, // MessageType, check below
     "payload": {
         "text": "Hello World",
-        "mention": [], // mention list, nullable
+        "mention": [], // mention list, nullable, you can only set it when you send text message to room,
     }
 }
 ```
