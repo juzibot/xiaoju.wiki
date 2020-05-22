@@ -1,4 +1,17 @@
 # API 接入文档
+
+## 最近更新日志
+
+### 2020-05-21
+> 1. 接收消息回调增加小程序类型消息的payload
+
+
+### 2020-05-09
+> 1. 加入对token来源的说明
+> 2. 对发消息时的mention字段增加说明
+
+[更多更新日志](https://github.com/juzibot/xiaoju/wiki/API-Doc-Update-History)
+
 # 关于token
 在句子秒回上扫码登录，并新建或者加入一个企业，在添加微信号并扫码登录以后，在设置 ==> API接入页面即可找到自己的token
 
@@ -182,7 +195,14 @@ var WechatSystemPayloadType = {
   "voiceUrl": "https://s3.cn-northwest-1.amazonaws.com.cn/xiaoju-message-payload-bucket-test/message/5dbe8221fc191f13bc072908/1585906568737/4702253282120598446_wxid_alfwlcar4q8b22_1585906575773_.mp3", // null able, audio type message
   "imageUrl": "https://s3.cn-north-1.amazonaws.com.cn/xiaoju-material/public/rc-upload-1585297566308-2_1585297937120_%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E7%BE%A4%E5%8F%91%E5%9B%BE(1).png", // nullable, image type message
   "videoUrl": "https://s3.cn-northwest-1.amazonaws.com.cn/xiaoju-message-payload-bucket-test/message/5dbe8221fc191f13bc072908/1585915574246/6789282835106842_wxid_rr9ej1o8xv9h21_1585915581092_.mp4", // nullable video type message
-  "title": "中国顶尖的技术社区们在一个群里，会聊什么", // nullable, url type message
+  "title": "中国顶尖的技术社区们在一个群里，会聊什么", // nullable, url or mini program type message #new
+  "appid": "wxfe0e405895cafdf9", // nullable, mini program type message
+  "description": "北京健康宝，查询健康状态", // nullable, mini program type message
+  "pagePath": "pages/stat/index.html", // nullable, mini program type message
+  "thumbKey": "2cbbae8375353a2f3bc9f5aad5558211", // nullable, mini program type message
+  "thumbUrl": "305c0201000455305302010002047fcc8b8b02033d0af80204223cfeb602045ebb9972042e6175706170706d73675f366662303563373861336661363966655f313538393335323831373538345f31363031360204010400030201000400", // nullable, mini program type message
+  "username": "gh_e3b81975fe3c@app", // nullable, mini program type message
+
   "description": "微软加入群聊并发布一条重磅消息", // nullable, url type message
   "url": "http://mp.weixin.qq.com/s?__biz=MzA3MTA0ODYyOA==&mid=2651161429&idx=1&sn=30ee392b35dc2ac91b9408e3b25dc196&chksm=84c2af8eb3b526986e242cff11e11697dd54350a1b6bfff6082c7973fb51f170876b201bc690&mpshare=1&scene=1&srcid=&sharer_sharetime=1586011571343&sharer_shareid=fc884800739cdc7215d6a289dd736e76#rd", // nullable, url type message
   "thumbnailUrl": "https://mp.weixin.qq.com/mp/qrcode?scene=10000004&size=102&__biz=MzA3MTA0ODYyOA==&mid=2651161429&idx=1&sn=30ee392b35dc2ac91b9408e3b25dc196&send_time=", // nullable, url type message
