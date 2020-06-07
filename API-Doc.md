@@ -2,6 +2,10 @@
 
 ## 最近更新日志
 
+### 2020-06-07
+> 1. 获取联系人/群接口增加labels字段，返回秒回上给联系人/群打上的标签
+
+
 ### 2020-05-21
 > 1. 接收消息回调增加小程序类型消息的payload
 
@@ -295,7 +299,13 @@ GET https://ex-api.botorange.com/contact/list?wxid=wxid_xxxxx
       "avatarUrl": "http://wx.qlogo.cn/mmhead/ver_1/rIMjtIkM3fRnugJcOj9AA9BiaPpIWRia9SaxNPXMLMSj0zcBKIvboibaReOakDbicUzk3B24o87AXwSX4yibtFXicLiaA/132",
       "city": "Haidian",
       "province": "Beijing",
-      "gender": 2
+      "gender": 2,
+      "labels": [
+        {
+          "id": "5eda03260e21f35ca20f9eb4",
+          "name": "同事"
+        }
+      ]
     }
   ],
   "page": {
@@ -352,6 +362,12 @@ GET https://ex-api.botorange.com/room/list?wxid=chatroom@xxx
           "avatarUrl": "http://wx.qlogo.cn/mmhead/ver_1/3mtHGNE50ZpxZX3SMwqibluNAz5GgiaAVLyzyc3Ex0TThpfrVUibnKiagiciaP5jeO2f6wYAuiaW5cXjKhsgbAHzCzNs4V4uibzLkxr0z3XaluTRGUc/132",
           "roomAlias": null,
           "isFriend": true
+        }
+      ],
+      "labels": [
+        {
+          "id": "5eda03260e21f35ca20f9eb4",
+          "name": "VIP客户群"
         }
       ]
     }
